@@ -213,6 +213,63 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+describe('member and payment polygon styles', () => {
+  it('keeps editing inline without adding a focus rectangle to either input', () => {
+    const name = inputs('name')[0];
+    const amount = inputs('amount')[0];
+    name.focus();
+    expect(getComputedStyle(name).outline).toBe('none');
+    expect(getComputedStyle(name).borderTopWidth).toBe('0px');
+    expect(getComputedStyle(name).borderBottomWidth).toBe('2px');
+    enter('name', 0, 'Alex');
+    expect(document.activeElement).toBe(name);
+
+    amount.focus();
+    expect(getComputedStyle(amount).outline).toBe('none');
+    expect(getComputedStyle(amount).borderWidth).toBe('0px');
+    expect(getComputedStyle(amount.closest('.amount-field')!).borderTopStyle).toBe('solid');
+    enter('amount', 0, '120');
+    expect(document.activeElement).toBe(amount);
+    expect(getElement('total-value').textContent).toBe('¥120');
+  });
+
+  it('fills only the current polygon and follows exact balances through preview and reset', () => {
+    const polygon = () => getComputedStyle(getElement('actual-polygon'));
+    expect(polygon().fill).toBe('none');
+    click('example-button');
+    expect(polygon().fill).toBe('#dc2626');
+    expect(Number(polygon().fillOpacity)).toBeGreaterThan(0);
+    expect(Number(polygon().fillOpacity)).toBeLessThan(1);
+    expect(getComputedStyle(getElement('target-polygon')).fill).toBe('none');
+    click('step-button');
+    expect(polygon().fill).toBe('#dc2626');
+    click('step-button');
+    expect(polygon().fill).toBe('#16a34a');
+    click('restart-button');
+    expect(polygon().fill).toBe('#dc2626');
+
+    click('clear-button');
+    expect(polygon().fill).toBe('none');
+    enter('amount', 0, '1');
+    expect(polygon().fill).toBe('#16a34a');
+    enter('amount', 0, '-1');
+    expect(polygon().fill).toBe('none');
+  });
+
+  it('waits for the final animation frame before turning the polygon green', () => {
+    click('example-button');
+    click('step-button');
+    mediaQuery('(prefers-reduced-motion: reduce)').setMatches(false);
+    click('step-button');
+    const polygon = getElement('actual-polygon');
+    const frame = vi.mocked(requestAnimationFrame).mock.lastCall![0];
+    frame(performance.now() + 300);
+    expect(getComputedStyle(polygon).fill).toBe('#dc2626');
+    frame(performance.now() + 700);
+    expect(getComputedStyle(polygon).fill).toBe('#16a34a');
+  });
+});
+
 describe('expense splitting interface', () => {
   it('starts with three editable people, JPY, and an empty plan', () => {
     expect(inputs('name').map((input) => input.value)).toEqual(['User 1', 'User 2', 'User 3']);
@@ -220,7 +277,7 @@ describe('expense splitting interface', () => {
     expect(getElement<HTMLSelectElement>('currency-select').value).toBe('JPY');
     expect(getElement('total-value').textContent).toBe('¥0');
     expect(getElement('total-caption').textContent).toBe('Across 3 people');
-    expect(document.querySelector('.version')?.textContent).toBe('v0.3.0');
+    expect(document.querySelector('.version')?.textContent).toBe('v0.3.1');
     expect(getElement('privacy-status').textContent).toBe('Page only · cleared on reload or close');
     expect(getElement('transfer-list').textContent).toContain('Your next outing starts here.');
     expect(getElement<HTMLButtonElement>('step-button').disabled).toBe(true);
@@ -465,7 +522,7 @@ describe('expense splitting interface', () => {
 
     expect(writeClipboard).toHaveBeenCalledTimes(1);
     const copied = writeClipboard.mock.calls[0][0];
-    expect(copied).toContain('How much should I pay? v0.3.0');
+    expect(copied).toContain('How much should I pay? v0.3.1');
     expect(copied).toContain('Currency: JPY');
     expect(copied).toContain('Total spent: ¥12,000');
     expect(copied).toContain('Alex: paid ¥9,000; share ¥4,000');

@@ -2,6 +2,15 @@
 
 ## English
 
+### 0.3.1 — 2026-12-15
+
+- Remove the extra focus boxes on names and payments. Underline the active
+  name and highlight the existing border around the amount and currency symbol.
+- Fill the payment polygon with translucent red while transfers remain and
+  translucent green when everyone is even. Wait for the final animation to
+  finish before switching to green. Leave zero totals and invalid inputs unfilled.
+- Test input focus, polygon colors, preview restart, and the final animation frame.
+
 ### 0.3.0 — 2026-10-20
 
 - Add a guided People, Balance, and Plan workspace for phones and short
@@ -51,6 +60,14 @@
 ---
 
 ## 中文
+
+### 0.3.1 — 2026-12-15
+
+- 去掉编辑姓名和金额时出现的额外边框。选中姓名时显示下划线，选中金额时加深
+  同时包含金额和货币符号的原有边框。
+- 付款多边形在未平衡时填充半透明红色，平衡时填充半透明绿色。结算预览在最后
+  一步动画结束后切换为绿色。总额为零或输入无效时不填色。
+- 增加输入焦点、多边形颜色、重新开始预览和最后一帧动画的自动化测试。
 
 ### 0.3.0 — 2026-10-20
 

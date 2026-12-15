@@ -78,19 +78,22 @@ h2 { margin: 0; font-size: 19px; font-weight: 610; letter-spacing: -.4px; line-h
 .member-row { min-width: 0; padding: 13px 0; border-top: 1px solid #ebebeb; }
 .member-fields { display: grid; grid-template-columns: 30px minmax(0, .95fr) minmax(100px, 1.2fr) 44px; align-items: center; gap: 8px; min-width: 0; }
 .member-avatar { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid #e1e1e1; border-radius: 50%; background: #f3f3f3; color: var(--muted); font-family: Consolas, monospace; font-size: 11px; }
-.name-input, .amount-input { min-width: 0; width: 100%; min-height: 44px; border-radius: 6px; font-size: 16px; }
-.name-input { padding: 8px 4px; border: 1px solid transparent; background: transparent; font-weight: 550; }
-.name-input:focus { border-color: #999; background: #fff; }
+.name-input, .amount-input { min-width: 0; width: 100%; min-height: 44px; border: 0; background: transparent; font-size: 16px; }
+/* Indicate focus with a name underline or the existing currency-and-amount border. */
+.name-input:focus, .amount-input:focus { outline: none; }
+.name-input { padding: 8px 5px; border-bottom: 2px solid transparent; border-radius: 0; font-weight: 550; }
+.name-input:focus { border-bottom-color: #555; }
 .amount-field { display: flex; align-items: center; min-width: 0; min-height: 46px; border: 1px solid #d8d8d8; border-radius: 7px; background: #fcfcfc; }
-.amount-field:focus-within { border-color: #777; }
+.amount-field:focus-within { border-color: #555; }
 .amount-label { display: none; color: var(--muted); font-size: 13px; }
 .amount-currency { flex-shrink: 0; padding-left: 10px; color: #666; font-size: 15px; }
-.amount-input { flex: 1 1 0; padding: 9px 10px 9px 5px; border: 0; background: transparent; font-variant-numeric: tabular-nums; text-align: right; }
+.amount-input { flex: 1 1 0; padding: 9px 10px 9px 5px; font-variant-numeric: tabular-nums; text-align: right; }
 .remove-button { border-color: transparent; }
 .remove-button svg { width: 17px; height: 17px; }
 .member-detail { margin: 7px 3px 0 38px; color: var(--muted); font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
 .field-error { display: block; margin-top: 4px; color: #303030; font-weight: 600; }
 .has-error .amount-field { border-color: #555; border-style: dashed; }
+.has-error .amount-field:focus-within { border-color: #111; }
 .add-button { display: flex; align-items: center; justify-content: center; gap: 8px; width: calc(100% - 40px); margin: 9px 20px 0; padding: 11px; border: 1px dashed #bfbfbf; border-radius: 8px; color: #555; font-size: 14px; }
 .people-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 17px 20px 0; padding-top: 9px; border-top: 1px solid #ebebeb; }
 .people-footer > span { color: var(--muted); font-size: 12px; }
@@ -113,7 +116,9 @@ h2 { margin: 0; font-size: 19px; font-weight: 610; letter-spacing: -.4px; line-h
 .polygon-chart.is-compact-chart { max-width: 520px; padding: 8px 16px; }
 .chart-rays line { stroke: #e1e1e1; stroke-width: 1; }
 .target-polygon { fill: none; stroke: #aaa; stroke-width: 1.5; stroke-dasharray: 5 5; }
-.actual-polygon { fill: #30303009; stroke: #464646; stroke-width: 2.2; stroke-linejoin: round; }
+.actual-polygon { fill: #dc2626; fill-opacity: .18; stroke: #464646; stroke-width: 2.2; stroke-linejoin: round; }
+.polygon-chart[data-balance="empty"] .actual-polygon { fill: none; }
+.polygon-chart[data-balance="balanced"] .actual-polygon:not(.is-animating) { fill: #16a34a; }
 .target-dot { fill: #fff; stroke: #aaa; stroke-width: 1.5; }
 .node-name { fill: #4f4f4f; font-family: "Segoe UI", sans-serif; font-size: 14px; font-weight: 600; }
 .node-ratio { fill: #666; font-family: Consolas, monospace; font-size: 12px; }
@@ -253,7 +258,7 @@ dialog > .primary-button { width: 100%; }
   .member-list { display: block; padding: 0 16px; }
   .member-row { padding: 13px 0 15px; }
   .member-fields { grid-template-columns: 30px minmax(0, 1fr) 44px; gap: 9px 8px; }
-  .name-input { grid-column: 2; padding-inline: 5px; }
+  .name-input { grid-column: 2; }
   .remove-button { grid-column: 3; grid-row: 1; }
   .amount-field { grid-column: 1 / -1; grid-row: 2; min-height: 48px; }
   .amount-label { display: block; padding: 0 12px; }
@@ -323,7 +328,6 @@ dialog > .primary-button { width: 100%; }
   .primary-button:hover:not(:disabled) { background: #484848; }
   .secondary-button:hover:not(:disabled), .icon-button:hover:not(:disabled),
   .add-button:hover:not(:disabled), .chart-member-button:hover { background: #f2f2f2; }
-  .name-input:hover { border-color: #ddd; }
   .workspace-tab:hover:not([aria-selected="true"]) { background: #f1f1f1; }
   .chart-node:hover .node-dot { stroke: #aaa; stroke-width: 4; }
 }

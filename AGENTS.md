@@ -3,7 +3,7 @@
 ## English
 
 - Maintain the project in `C:\Projects\how-much-should-i-pay`.
-- The internal version is `0.3.0`; keep the package version, interface version,
+- The internal version is `0.3.1`; keep the package version, interface version,
   and release documentation consistent when updating it.
 - Use English filenames. Source code, comments, interface text, configuration,
   and plain-text exports use English. Markdown documentation has complete
@@ -73,7 +73,7 @@
 ## 中文
 
 - 项目维护目录为 `C:\Projects\how-much-should-i-pay`。
-- 内部版本号为 `0.3.0`；更新时同步修改包版本、界面版本和版本说明。
+- 内部版本号为 `0.3.1`；更新时同步修改包版本、界面版本和版本说明。
 - 所有文件使用英文名称。源码、注释、界面文字、配置和纯文本导出使用英文。
   Markdown 文档使用完整中英双语，英文内容在前，中文内容在后。
 - 应用逻辑及未来可能使用 JavaScript 的后端均使用 TypeScript。

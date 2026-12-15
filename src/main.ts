@@ -11,7 +11,7 @@ import {
 import { createPolygonGeometry, type Point, type PolygonGeometry } from './lib/polygon';
 import { discardLegacyDraft, type Draft } from './lib/state';
 
-const VERSION = '0.3.0';
+const VERSION = '0.3.1';
 type WorkspaceView = 'people' | 'balance' | 'plan';
 const WORKSPACE_VIEWS: WorkspaceView[] = ['people', 'balance', 'plan'];
 const compactMedia = matchMedia('(max-width: 767px), (max-width: 1199px) and (max-height: 520px)');
@@ -291,6 +291,7 @@ function renderAnalysis(animate = false): void {
   const remaining = plan ? plan.transfers.slice(completed).reduce((sum, transfer) => sum + transfer.amount, 0) : 0;
   const fullyPreviewed = Boolean(plan && plan.transfers.length > 0 && completed === plan.transfers.length);
   const alreadyBalanced = Boolean(plan && total > 0 && plan.transfers.length === 0);
+  const isBalanced = fullyPreviewed || alreadyBalanced;
   element('total-value').textContent = valid ? money(total) : '—';
   element('total-caption').textContent = `Across ${draft.members.length} people`;
   element('share-value').textContent = !plan ? '—' : plan.remainder
@@ -302,8 +303,9 @@ function renderAnalysis(animate = false): void {
   element('remaining-caption').textContent = !valid ? 'Check your payment amounts' : !total ? 'Enter payments to get started'
     : fullyPreviewed ? 'Preview complete · everyone is even' : alreadyBalanced ? 'Everyone is already even'
       : `${plan!.transfers.length - completed} ${plan!.transfers.length - completed === 1 ? 'transfer' : 'transfers'} ${completed ? 'left in this preview' : 'to make things even'}`;
-  element('balance-badge').textContent = !valid ? 'Check amounts' : !total ? 'Waiting for payments' : fullyPreviewed || alreadyBalanced ? 'Everyone is even' : completed ? 'Settling up' : 'Ready to settle';
-  element('balance-badge').classList.toggle('is-balanced', fullyPreviewed || alreadyBalanced);
+  element('balance-badge').textContent = !valid ? 'Check amounts' : !total ? 'Waiting for payments' : isBalanced ? 'Everyone is even' : completed ? 'Settling up' : 'Ready to settle';
+  element('balance-badge').classList.toggle('is-balanced', isBalanced);
+  element('polygon-chart').dataset.balance = !total ? 'empty' : isBalanced ? 'balanced' : 'unbalanced';
   draft.members.forEach((_, index) => {
     const status = document.querySelector<HTMLElement>(`[data-member-status="${index}"]`)!;
     if (!plan) { status.textContent = 'Waiting for valid amounts'; return; }
@@ -417,6 +419,8 @@ function renderGraph(effective: number[], animate: boolean): void {
   const actualPolygon = document.getElementById('actual-polygon')!;
   const targetPolygon = document.getElementById('target-polygon')!;
   const halfPolygon = document.getElementById('half-polygon')!;
+  // Keep the final transfer red until the moving points reach their targets.
+  actualPolygon.classList.add('is-animating');
   const frame = (now: number) => {
     const progress = Math.min(1, (now - started) / 650);
     const eased = 1 - (1 - progress) ** 3;
@@ -433,6 +437,7 @@ function renderGraph(effective: number[], animate: boolean): void {
     targetPolygon.setAttribute('points', target.map(pointString).join(' '));
     halfPolygon.setAttribute('points', target.map((point) => pointString(interpolate(geometry.center, point, 0.5))).join(' '));
     if (progress < 1) animationFrame = requestAnimationFrame(frame);
+    else actualPolygon.classList.remove('is-animating');
   };
   animationFrame = requestAnimationFrame(frame);
 }

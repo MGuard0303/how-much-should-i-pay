@@ -1,4 +1,4 @@
-# How Much Should I Pay? v0.3.0
+# How Much Should I Pay? v0.3.1
 
 ## English
 
@@ -14,9 +14,17 @@ Enter what each person has already paid, inspect the payment polygon, and follow
 one deterministic settlement plan. All calculations run locally in the browser;
 the app does not require a backend or make payments.
 
-The interface follows the reference project's readable grayscale appearance,
-white panels, native system fonts, and English controls. The internal version is
-`0.3.0`.
+The interface uses white panels, native system fonts, and English controls.
+Only the payment polygon uses color against the grayscale interface.
+
+### What's new in v0.3.1
+
+- Edit names and payments in place. A focused name has an underline, and the
+  amount and currency symbol share one border.
+- The payment polygon is translucent red while transfers remain. It turns
+  green once everyone is even, including after the last preview animation.
+
+See the [changelog](CHANGELOG.md) for earlier versions.
 
 ### Running locally
 
@@ -150,6 +158,11 @@ is based on `r = effectivePaid / assignedShare`:
 - `r = 1`: the point reaches its target vertex.
 - `r > 1`: the point extends beyond that vertex.
 
+The solid polygon has a translucent red fill while transfers remain. The fill
+turns translucent green when everyone's contribution matches their share,
+including at the end of the preview. A zero total or invalid input leaves
+the chart unfilled.
+
 During playback, `effectivePaid` includes simulated outgoing transfers and
 subtracts simulated incoming transfers. The final settled points reach the
 target polygon even when the smallest-unit remainder makes assigned shares
@@ -181,11 +194,13 @@ pnpm preview
 `pnpm build` checks types and writes the production app to `dist/`.
 `pnpm preview` serves that build locally for inspection.
 
-Validation for v0.3.0 on 2026-10-20: all **104 automated tests**, TypeScript
-checking, and the production build passed on Windows. DOM integration tests
+On 2026-12-15, all **107 automated tests**, TypeScript checking, and the
+production build passed on Windows for v0.3.1. DOM integration tests
 cover workspace switching, keyboard focus, responsive chart sizing, exact
-member details, preview preservation, and page-only data clearing. Physical
-phone and tablet visual verification has not been performed.
+member details, preview preservation, and page-only data clearing. Desktop
+Chrome checks covered name and amount focus, the compact amount field at
+increased zoom, and the polygon colors during playback and restart. Physical
+phones and tablets have not been tested.
 
 ### Source layout
 
@@ -246,8 +261,15 @@ This application has an independent TypeScript implementation.
 即可查看付款多边形和一套确定的结算方案。计算全部在浏览器本地完成，
 无需后端，也不会执行真实转账。
 
-界面沿用参考项目的灰阶配色、白色面板、系统字体和英文控件。
-内部版本号为 `0.3.0`。
+界面使用灰阶配色、白色面板、系统字体和英文控件，仅付款多边形使用彩色填充。
+
+### v0.3.1 更新内容
+
+- 姓名和金额可直接在原处编辑。选中姓名时显示下划线，金额与货币符号共用一个边框。
+- 仍有待结算金额时，付款多边形显示为半透明红色。所有人收支平衡时显示为半透明绿色。
+  播放结算预览时，最后一步动画结束后才会变绿。
+
+以往版本的更新内容见[更新日志](CHANGELOG.md)。
 
 ### 本地运行
 
@@ -357,6 +379,10 @@ HTML 成员按钮仍保留完整名字。
 - `r = 1`：点到达自己的目标顶点。
 - `r > 1`：点超过自己的目标顶点。
 
+仍有待结算金额时，实线多边形用半透明红色填充。每个人的有效已支付金额都与
+分配份额相符时（包括结算预览结束时），填充变为半透明绿色。总额为零或输入
+无效时不填色。
+
 播放结算时，有效已支付金额会加上模拟转出金额，并减去模拟转入金额。
 结算结束后所有点均到达目标多边形；即使最小单位余数使成员份额相差 1 个单位，
 也遵循同样的目标规则。
@@ -385,10 +411,11 @@ pnpm preview
 `pnpm build` 执行类型检查，并将生产构建写入 `dist/`。
 `pnpm preview` 提供本地构建预览服务。
 
-2026-10-20 的 v0.3.0 验证：在 Windows 下，**104 项自动化测试**、TypeScript
+2026-12-15 在 Windows 下验证了 v0.3.1，**107 项自动化测试**、TypeScript
 类型检查和生产构建均已通过。DOM 集成测试覆盖工作区切换、键盘焦点、响应式图形尺寸、
-成员精确金额详情、预览状态保留和页面内存数据清空。
-本次尚未进行手机或平板实体设备的视觉验收。
+成员精确金额详情、预览状态保留和页面内存数据清空。已在桌面版 Chrome 中检查
+姓名与金额的焦点样式、放大页面后紧凑布局中的金额栏，以及播放和重新开始预览时的
+多边形颜色。尚未在实体手机或平板上测试。
 
 ### 源码结构
 
